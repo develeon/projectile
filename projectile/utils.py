@@ -65,6 +65,9 @@ def unlink_object_from_all_collections(ob):
         if name in collection.objects:
             collection.objects.unlink(ob)
 
+    if name in bpy.context.scene.collection.objects:
+        bpy.context.scene.collection.objects.unlink(ob)
+
 def empty_collection(collection):
     for ob in collection.objects:
         bpy.data.objects.remove(ob, do_unlink=True)

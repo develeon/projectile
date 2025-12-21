@@ -19,8 +19,8 @@
 bl_info = {
     "name": "Projectile",
     "author": "Nathan Craddock",
-    "version": (2, 2),
-    "blender": (3, 0, 0),
+    "version": (2, 3),
+    "blender": (4, 5, 4),
     "location": "3D View Sidebar > Physics tab",
     "description": "Rigid body instancer",
     "tracker_url": "https://github.com/natecraddock/projectile/",

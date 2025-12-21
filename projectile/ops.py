@@ -27,7 +27,7 @@ def get_object_collection(ob):
         if ob.name in collection.objects:
             return collection
     # Try the scene collection
-    if ob.name in bpy.context.scene.collection:
+    if ob.name in bpy.context.scene.collection.objects:
         return bpy.context.scene.collection
     return None
 
@@ -49,7 +49,9 @@ class PHYSICS_OT_projectile_add(bpy.types.Operator):
 
     def execute(self, context):
         ob = context.object
-        object_collection = get_object_collection(ob)
+
+        if not ob:
+            return {'CANCELLED'}
 
         # Set object as rigid body
         bpy.ops.rigidbody.object_add()
@@ -65,8 +67,12 @@ class PHYSICS_OT_projectile_add(bpy.types.Operator):
         empty.projectile_props.is_emitter = True
         empty.location = ob.location
 
-        # Add empty to collection the object was in
-        object_collection.objects.link(empty)
+        # Always add empty to scene collection to ensure it's in view layer
+        scene_collection = context.scene.collection
+        if scene_collection:
+            scene_collection.objects.link(empty)
+        else:
+            return {'CANCELLED'}
 
         # Set instance object and collection
         self.set_instance_object(empty, ob)
@@ -74,6 +80,10 @@ class PHYSICS_OT_projectile_add(bpy.types.Operator):
 
         # Remove instance object (reference is stored in empty projectile props)
         utils.unlink_object_from_all_collections(ob)
+
+        # Double-check scene collection (safety)
+        if ob.name in context.scene.collection.objects:
+            context.scene.collection.objects.unlink(ob)
 
         # Set empty as active object
         context.view_layer.objects.active = empty
@@ -123,11 +133,18 @@ class PHYSICS_OT_projectile_remove(bpy.types.Operator):
         # Remove empty
         bpy.data.objects.remove(empty, do_unlink=True)
 
-        # Add object to collection that empty was just removed from
-        emitter_collection.objects.link(ob)
+        # Add object back to scene collection if not already there
+        if emitter_collection:
+            if ob.name not in emitter_collection.objects:
+                emitter_collection.objects.link(ob)
+        else:
+            # Fallback to scene collection
+            if ob.name not in context.scene.collection.objects:
+                context.scene.collection.objects.link(ob)
 
         # Set object as active
-        context.view_layer.objects.active = ob
+        if ob.name in context.view_layer.objects:
+            context.view_layer.objects.active = ob
 
         # Remove instances collection if empty
         projectile_collection = utils.get_projectile_collection()
@@ -258,6 +275,8 @@ class PHYSICS_OT_projectile_execute(bpy.types.Operator):
 
         name = f"{ob.name}_instance"
         instance = bpy.data.objects.new(name, ob.data)
+
+        instance.scale = ob.scale.copy()
 
         # Store a link to the emitter in the instance
         instance.projectile_props["emitter"] = empty

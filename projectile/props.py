@@ -155,7 +155,7 @@ class ProjectileObject(bpy.types.PropertyGroup):
     radius: bpy.props.FloatProperty(
         name="Radius",
         description="Radius (magnitude) of velocity",
-        default=0.0,
+        default=10.0,
         unit='VELOCITY',
         options={'HIDDEN'},
         update=lambda self, context : call_multiple_functions([utils.spherical_callback, props_dirty], self, context)
@@ -164,7 +164,7 @@ class ProjectileObject(bpy.types.PropertyGroup):
     incline: bpy.props.FloatProperty(
         name="Incline",
         description="Incline (theta) for velocity",
-        default=0.0,
+        default=0.174533,
         unit='ROTATION',
         options={'HIDDEN'},
         update=lambda self, context : call_multiple_functions([utils.spherical_callback, props_dirty], self, context)
@@ -173,7 +173,7 @@ class ProjectileObject(bpy.types.PropertyGroup):
     azimuth: bpy.props.FloatProperty(
         name="Azimuth",
         description="Azimuth (phi) for velocity",
-        default=0.0,
+        default=3.665191,
         unit='ROTATION',
         options={'HIDDEN'},
         update=lambda self, context : call_multiple_functions([utils.spherical_callback, props_dirty], self, context)
