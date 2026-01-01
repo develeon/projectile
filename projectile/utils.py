@@ -1,5 +1,9 @@
 # ##### BEGIN GPL LICENSE BLOCK #####
 #
+#  Projectile - Rigid body instancer
+#  Copyright (C) 2017-2025 Nathan Craddock (original author)
+#  Copyright (C) 2025-2026 Ivar Ness (modifications)
+#
 #  This program is free software; you can redistribute it and/or
 #  modify it under the terms of the GNU General Public License
 #  as published by the Free Software Foundation; either version 2
@@ -64,6 +68,9 @@ def unlink_object_from_all_collections(ob):
     for collection in bpy.data.collections:
         if name in collection.objects:
             collection.objects.unlink(ob)
+
+    if name in bpy.context.scene.collection.objects:
+        bpy.context.scene.collection.objects.unlink(ob)
 
 def empty_collection(collection):
     for ob in collection.objects:

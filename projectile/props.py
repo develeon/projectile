@@ -1,5 +1,9 @@
 # ##### BEGIN GPL LICENSE BLOCK #####
 #
+#  Projectile - Rigid body instancer
+#  Copyright (C) 2017-2025 Nathan Craddock (original author)
+#  Copyright (C) 2025-2026 Ivar Ness (modifications)
+#
 #  This program is free software; you can redistribute it and/or
 #  modify it under the terms of the GNU General Public License
 #  as published by the Free Software Foundation; either version 2
@@ -155,7 +159,7 @@ class ProjectileObject(bpy.types.PropertyGroup):
     radius: bpy.props.FloatProperty(
         name="Radius",
         description="Radius (magnitude) of velocity",
-        default=0.0,
+        default=10.0,
         unit='VELOCITY',
         options={'HIDDEN'},
         update=lambda self, context : call_multiple_functions([utils.spherical_callback, props_dirty], self, context)
@@ -164,7 +168,7 @@ class ProjectileObject(bpy.types.PropertyGroup):
     incline: bpy.props.FloatProperty(
         name="Incline",
         description="Incline (theta) for velocity",
-        default=0.0,
+        default=0.174533,
         unit='ROTATION',
         options={'HIDDEN'},
         update=lambda self, context : call_multiple_functions([utils.spherical_callback, props_dirty], self, context)
@@ -173,7 +177,7 @@ class ProjectileObject(bpy.types.PropertyGroup):
     azimuth: bpy.props.FloatProperty(
         name="Azimuth",
         description="Azimuth (phi) for velocity",
-        default=0.0,
+        default=3.665191,
         unit='ROTATION',
         options={'HIDDEN'},
         update=lambda self, context : call_multiple_functions([utils.spherical_callback, props_dirty], self, context)
