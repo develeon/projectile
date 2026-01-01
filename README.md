@@ -9,7 +9,7 @@
 ### [Download Projectile](https://github.com/develeon/projectile/releases/latest)
 *Install the .zip file as an addon*
 
-Note that Projectile is compatible with Blender v3.0+
+Note that Projectile is compatible with Blender 4.5.4 LTS
 
 Watch the overview video: https://youtu.be/SXRYoay-rNo
 
@@ -33,5 +33,8 @@ Projectile is located in the Physics tab of the sidebar
 - Choose a **Solver Quality** to increase the physics solver quality.
 - **Draw Trajectories** Has options to draw all, selected, or no trajectories in the 3D View
 
-## Blender 2.7x
-Projectile can be downloaded [here](https://github.com/natecraddock/projectile/tree/blender27x) for Blender 2.7x
+## Legacy Versions
+
+For older Blender versions (2.7x, 3.0-4.4), see the [archived original repository](https://github.com/natecraddock/projectile).
+
+This community fork focuses on maintaining compatibility with current Blender LTS releases (4.5.4+).
