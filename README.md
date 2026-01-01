@@ -1,11 +1,15 @@
-# Projectile
+# Projectile (Community Fork)
 
-### [Download Projectile](https://github.com/natecraddock/projectile/releases/download/v2.1/projectile.zip)
+> **Note**: This is a community-maintained fork of the [original Projectile addon](https://github.com/natecraddock/projectile) by Nathan Craddock, which has been archived. This fork continues development and maintenance for the Blender community.
+>
+> **Original Author**: Nathan Craddock
+> **Current Maintainer**: Ivar Ness
+> **Original Repository**: https://github.com/natecraddock/projectile (archived)
+
+### [Download Projectile](https://github.com/develeon/projectile/releases/latest)
 *Install the .zip file as an addon*
 
 Note that Projectile is compatible with Blender v3.0+
-
-You can also support me by purchasing the addon on Gumroad (pay-what-you-want): https://gumroad.com/l/projectile
 
 Watch the overview video: https://youtu.be/SXRYoay-rNo
 

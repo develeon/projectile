@@ -1,5 +1,9 @@
 # ##### BEGIN GPL LICENSE BLOCK #####
 #
+#  Projectile - Rigid body instancer
+#  Copyright (C) 2017-2025 Nathan Craddock (original author)
+#  Copyright (C) 2025-2026 Ivar Ness (current maintainer)
+#
 #  This program is free software; you can redistribute it and/or
 #  modify it under the terms of the GNU General Public License
 #  as published by the Free Software Foundation; either version 2
@@ -18,12 +22,12 @@
 
 bl_info = {
     "name": "Projectile",
-    "author": "Nathan Craddock",
+    "author": "Nathan Craddock (original), Ivar Ness (maintainer)",
     "version": (2, 3),
     "blender": (4, 5, 4),
     "location": "3D View Sidebar > Physics tab",
     "description": "Rigid body instancer",
-    "tracker_url": "https://github.com/natecraddock/projectile/",
+    "tracker_url": "https://github.com/develeon/projectile/",
     "category": "Physics"
 }
 
